@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks — Modern Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="todo-card">
+        <!-- Modern Dark Gradient Header -->
+        <header class="card-header">
+            <div class="header-title-group">
+                <div class="logo-badge">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 11 12 14 22 4"></polyline>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>My Daily Tasks</h1>
+                    <p>Stay organized, stay focused</p>
+                </div>
+            </div>
+            <div class="task-badge">Todo App</div>
+        </header>
+
+        <!-- Input Bar with ONLY 3 Buttons: Add, Undo, Reset -->
+        <section class="controls-section">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    class="task-input" 
+                    placeholder="Write a new task here..." 
+                    autocomplete="off"
+                >
+                <div class="btn-group">
+                    <button type="button" id="addBtn" class="btn btn-add" onclick="btn()">
+                        <span>+</span> Add
+                    </button>
+                    <button type="button" id="delBtn" class="btn btn-undo">
+                        <span>↶</span> delete
+                    </button>
+                    <button type="button" id="resetBtn" class="btn btn-reset">
+                        <span>↻</span> Reset
+                    </button>
+                    <button type="button" id="undoBtn" class="btn btn-undo">
+                        <span>↶</span> Undo
+                    </button>
+                </div>
+            </div>
+            <p id="msg"></p>
+        </section>
+
+        <!-- Clean Task Display List -->
+        <section class="list-section">
+            <ul id="todo-list"></ul>
+        </section>
+    </main>
+ 
+    <script src="app.js"></script>
+</body>
+</html>
