@@ -349,3 +349,23 @@ body {
         padding: 16px 20px 24px;
     }
 }
+#todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+#todo-list li {
+    display: flex;
+    justify-content: space-between; /* Text left par aur button right par */
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: #f4f4f4;
+    border-radius: 5px;
+}
+
+.edit-btn {
+    margin-left: 15px;
+    cursor: pointer;
+    padding: 4px 10px;
+}

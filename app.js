@@ -4,53 +4,62 @@ let del = document.querySelector("#delBtn")
 let reset = document.querySelector("#resetBtn")
 let ul = document.querySelector("#todo-list")
 let mesge = document.querySelector("#msg")
-let undo = document.querySelector("#undoBtn")
 
 function btn() {
     if (userInput.value == "") {
         mesge.innerHTML = "Write Some thing"
         return 1
     }
-        mesge.innerHTML = ""
-        let list = document.createElement("li")
-        let text = document.createTextNode(userInput.value)
-        list.appendChild(text)
-        ul.appendChild(list)
-        userInput.value = ""
+
+    mesge.innerHTML = ""
+
+    let list = document.createElement("li")
+    let span = document.createElement("span")
+    let text = document.createTextNode(userInput.value)
+    span.appendChild(text)
+
+    let editBtn = document.createElement("button")
+    editBtn.innerText = "Edit"
+    editBtn.className = "edit-btn"
+
+    editBtn.addEventListener("click", function () {
+        if (editBtn.innerText == "Edit") {
+            let editBox = document.createElement("input")
+            editBox.type = "text"
+            editBox.value = span.innerText
+            list.replaceChild(editBox, span)
+            editBtn.innerText = "Save"
+            editBox.focus()
+        } else {
+            let editBox = list.querySelector("input")
+            if (editBox.value != "") {
+                span.innerText = editBox.value
+            }
+            list.replaceChild(span, editBox)
+            editBtn.innerText = "Edit"
+        }
+    })
+
+    list.appendChild(span)
+    list.appendChild(editBtn)
+    ul.appendChild(list)
+    userInput.value = ""
 }
 
 reset.addEventListener("click", function () {
     ul.innerHTML = ""
     mesge.innerText = ""
 })
+
 del.addEventListener("click", function () {
     if (ul.lastElementChild) {
-        let deletedText = ul.lastElementChild.textContent;
-        let savedTasks = JSON.parse(localStorage.getItem("deletedTasks")) || [];
-        savedTasks.push(deletedText);
-        localStorage.setItem("deletedTasks", JSON.stringify(savedTasks));
-        ul.lastElementChild.remove();
-        mesge.innerText = "";
+        let deletedText = ul.lastElementChild.querySelector("span").innerText
+        let savedTasks = JSON.parse(localStorage.getItem("deletedTasks")) || []
+        savedTasks.push(deletedText)
+        localStorage.setItem("deletedTasks", JSON.stringify(savedTasks))
+        ul.lastElementChild.remove()
+        mesge.innerText = ""
     } else {
-        mesge.innerHTML = "No task to delete";
+        mesge.innerHTML = "No task to delete"
     }
-});
-
-undo.addEventListener("click", function () {
-    let savedTasks = JSON.parse(localStorage.getItem("deletedTasks")) || [];
-
-    if (savedTasks.length === 0) {
-        mesge.innerHTML = "Nothing to undo";
-        return;
-    }
-
-    mesge.innerHTML = "";
-    let lastDeletedTask = savedTasks.pop();
-    localStorage.setItem("deletedTasks", JSON.stringify(savedTasks));
-    let list = document.createElement("li")
-    let text = document.createTextNode(lastDeletedTask)
-    list.appendChild(text)
-    ul.appendChild(list)
 })
-
-
